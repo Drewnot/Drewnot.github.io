@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Page - Exercises 2 & 3</title>
+    <style>
+        /* --- GENERAL PAGE RESET --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- REQUIREMENT 1: HEADER WITH NAVIGATION BAR --- */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex; /* Makes the list horizontal */
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- REQUIREMENT 2: TWO-COLUMN LAYOUT --- */
+        .main-container {
+            display: flex; /* This creates the columns */
+            flex: 1; /* Pushes footer down (if you had one) */
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Column A: Sidebar */
+        .sidebar {
+            width: 250px; /* Fixed width for sidebar */
+            background-color: #e0e0e0;
+            padding: 20px;
+            border-right: 1px solid #ccc;
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+        }
+
+        /* Column B: Main Content Area */
+        .content {
+            flex: 1; /* Takes up the remaining space */
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        /* --- EXERCISE 2: THE GREEN BOX CONTENT --- */
+        .school-info-container {
+            background-color: #008800; /* Vibrant green */
+            color: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            width: 100%;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .info-section {
+            padding: 15px 20px;
+        }
+
+        .info-section h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-section p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 2px solid #ffffff;
+            margin: 0;
+            width: 100%;
+        }
+
+        /* --- EXERCISE 3: FORM STYLING --- */
+        .form-container {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0 10px;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .price-table th, .price-table td {
+            border: 1px solid #999;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .price-table th {
+            background-color: #f2f2f2;
+        }
+
+        .price-input, #totalPrice {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        #totalPrice {
+            background-color: #e9e9e9; /* Light gray to indicate read-only */
+            font-weight: bold;
+            cursor: not-allowed;
+        }
+        
+        .total-row td {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Admissions</a></li>
+                <li><a href="#">Academics</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#" style="color:#333">Student Portal</a></li>
+                <li><a href="#" style="color:#333">Library</a></li>
+                <li><a href="#" style="color:#333">Events</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1>Department Overview</h1>
+            <p>Welcome to the main department page.</p>
+            
+            <div class="school-info-container">
+                <div class="info-section">
+                    <h2>Our School:</h2>
+                    <p>Our School has two departments namely:Computer Science and Information Technology.</p>
+                </div>
+                <hr class="divider">
+                <div class="info-section">
+                    <h2>Our Students:</h2>
+                    <p>Our School is able to attract the best students due to its programs' competitiveness in the industry.</p>
+                </div>
+            </div>
+
+            <div class="form-container">
+                
+                <fieldset>
+                    <legend>Running Total of all TextBoxes</legend>
+                    <form id="priceForm">
+                        <table class="price-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Milk:</td>
+                                    <td><input type="number" class="price-input" min="0" placeholder="0"></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Bread:</td>
+                                    <td><input type="number" class="price-input" min="0" placeholder="0"></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Noodles:</td>
+                                    <td><input type="number" class="price-input" min="0" placeholder="0"></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Cheese:</td>
+                                    <td><input type="number" class="price-input" min="0" placeholder="0"></td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td colspan="2" style="text-align: right;"><strong>Total Price:</strong></td>
+                                    <td><input type="number" id="totalPrice" readonly value="0"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </fieldset>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Function to calculate and update the total price
+        function calculateTotal() {
+            let total = 0;
+            // Select all input fields with the class 'price-input'
+            const priceInputs = document.querySelectorAll('.price-input');
+
+            priceInputs.forEach(input => {
+                // Convert input value to a number.
+                // parseFloat handles decimals. || 0 ensures empty fields are treated as zero.
+                const val = parseFloat(input.value) || 0;
+                total += val;
+            });
+
+            // Update the Total Price field with the calculated sum
+            document.getElementById('totalPrice').value = total;
+        }
+
+        // Attach the calculateTotal function to the 'input' event of each price field.
+        // This ensures the total updates instantly as the user types.
+        document.addEventListener('DOMContentLoaded', () => {
+            const priceInputs = document.querySelectorAll('.price-input');
+            priceInputs.forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+        });
+    </script>
+
+</body>
+</html>
